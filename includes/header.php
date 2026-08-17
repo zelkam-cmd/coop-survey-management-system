@@ -31,10 +31,7 @@ if ($userName) {
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-    
-    <!-- Turbo (Hotwire) SPA Router -->
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.4/dist/turbo.es2017-esm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <!-- CSS Cache-Busted -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variables.css?v=<?= time() ?>">
@@ -45,13 +42,6 @@ if ($userName) {
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/responsive.css?v=<?= time() ?>">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/print.css?v=<?= time() ?>">
     <style>
-        /* Turbo Progress Bar Customization */
-        .turbo-progress-bar {
-            height: 4px;
-            background: linear-gradient(90deg, #38BDF8, #8B5CF6, #EC4899);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.8), 0 0 5px rgba(236, 72, 153, 0.8);
-            z-index: 9999;
-        }
 
         /* GUARANTEED CRITICAL STYLES FOR INSTANT RENDERING */
         body {

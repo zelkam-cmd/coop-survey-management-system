@@ -41,14 +41,6 @@ var chartColors = {
 // Global array to track and destroy charts for SPA navigation (Turbo)
 window.activeCharts = window.activeCharts || [];
 
-document.addEventListener('turbo:before-cache', function() {
-    window.activeCharts.forEach(function(chart) {
-        if (chart && typeof chart.destroy === 'function') {
-            chart.destroy();
-        }
-    });
-    window.activeCharts = [];
-});
 
 /**
  * Create a pie/doughnut chart for MC/Yes-No response distribution

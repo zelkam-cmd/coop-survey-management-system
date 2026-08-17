@@ -79,13 +79,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             // 2. If not a student, try admin login (by username)
             if (!$student && !$authenticated) {
-                $stmt = $pdo->prepare("SELECT admin_id, username, full_name, email, password_hash, role, status FROM administrators WHERE username = ? LIMIT 1");
+                $stmt = $pdo->prepare("SELECT admin_id, username, full_name, email, password_hash, role, status, failed_login_attempts, lockout_until FROM administrators WHERE username = ? LIMIT 1");
                 $stmt->execute([$username]);
                 $admin = $stmt->fetch();
                 
                 if ($admin) {
                     if ($admin['status'] !== 'active') {
                         $error = 'Your account has been deactivated.';
+                    } elseif (!empty($admin['lockout_until']) && strtotime($admin['lockout_until']) > time()) {
+                        $minutesLeft = ceil((strtotime($admin['lockout_until']) - time()) / 60);
+                        $error = "Your account is temporarily locked due to multiple failed login attempts. Please try again in {$minutesLeft} minutes.";
                     } elseif (password_verify($password, $admin['password_hash'])) {
                         $authenticated = true;
                         $role = ROLE_ADMIN;
@@ -95,8 +98,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             'email'     => $admin['email'],
                             'admin_role' => $admin['role'],
                         ];
+                        
+                        // Reset failed login attempts
+                        if ($admin['failed_login_attempts'] > 0 || !empty($admin['lockout_until'])) {
+                            $pdo->prepare("UPDATE administrators SET failed_login_attempts = 0, lockout_until = NULL WHERE admin_id = ?")->execute([$admin['admin_id']]);
+                        }
                     } else {
-                        $error = 'Invalid username or password.';
+                        $attempts = (int)$admin['failed_login_attempts'] + 1;
+                        if ($attempts >= 3) {
+                            $lockoutUntil = date('Y-m-d H:i:s', strtotime('+15 minutes'));
+                            $pdo->prepare("UPDATE administrators SET failed_login_attempts = ?, lockout_until = ? WHERE admin_id = ?")->execute([$attempts, $lockoutUntil, $admin['admin_id']]);
+                            $error = 'You have exceeded the maximum number of login attempts. Your account has been locked for 15 minutes.';
+                        } else {
+                            $pdo->prepare("UPDATE administrators SET failed_login_attempts = ? WHERE admin_id = ?")->execute([$attempts, $admin['admin_id']]);
+                            $error = "Invalid username or password. You have " . (3 - $attempts) . " attempts remaining.";
+                        }
                     }
                 } else {
                     $error = 'Invalid username or password.';
@@ -260,7 +276,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Prevent double-submit
         document.getElementById('login-form').addEventListener('submit', function(e) {
             var btn = document.getElementById('login-btn');
-            if (btn.disabled) {
+            
+            if (btn.dataset.submitting === 'true') {
                 e.preventDefault();
                 return;
             }
@@ -274,7 +291,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 return;
             }
             
-            disableSubmitButton(btn);
+            btn.dataset.submitting = 'true';
+            setTimeout(function() {
+                disableSubmitButton(btn);
+            }, 10);
         });
     </script>
 </body>

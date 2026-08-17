@@ -96,8 +96,25 @@ require_once __DIR__ . '/../../includes/header.php';
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="department" class="form-label">Department / Course</label>
-                        <input type="text" id="department" name="department" class="form-input" placeholder="e.g. Information Technology" value="<?= e($department) ?>">
+                        <label for="department" class="form-label">Department or College</label>
+                        <select id="department" name="department" class="form-select">
+                            <option value="" disabled <?= empty($department) ? 'selected' : '' ?>>e.g. College of Information and Communications Technology</option>
+                            <option value="College of Architecture and Fine Arts (CAFA)" <?= $department === 'College of Architecture and Fine Arts (CAFA)' ? 'selected' : '' ?>>College of Architecture and Fine Arts (CAFA)</option>
+                            <option value="College of Arts and Letters (CAL)" <?= $department === 'College of Arts and Letters (CAL)' ? 'selected' : '' ?>>College of Arts and Letters (CAL)</option>
+                            <option value="College of Business Education and Accountancy (CBEA)" <?= $department === 'College of Business Education and Accountancy (CBEA)' ? 'selected' : '' ?>>College of Business Education and Accountancy (CBEA)</option>
+                            <option value="College of Criminal Justice Education (CCJE)" <?= $department === 'College of Criminal Justice Education (CCJE)' ? 'selected' : '' ?>>College of Criminal Justice Education (CCJE)</option>
+                            <option value="College of Hospitality and Tourism Management (CHTM)" <?= $department === 'College of Hospitality and Tourism Management (CHTM)' ? 'selected' : '' ?>>College of Hospitality and Tourism Management (CHTM)</option>
+                            <option value="College of Information and Communications Technology (CICT)" <?= $department === 'College of Information and Communications Technology (CICT)' ? 'selected' : '' ?>>College of Information and Communications Technology (CICT)</option>
+                            <option value="College of Industrial Technology (CIT)" <?= $department === 'College of Industrial Technology (CIT)' ? 'selected' : '' ?>>College of Industrial Technology (CIT)</option>
+                            <option value="College of Law (CLaw)" <?= $department === 'College of Law (CLaw)' ? 'selected' : '' ?>>College of Law (CLaw)</option>
+                            <option value="College of Nursing (CN)" <?= $department === 'College of Nursing (CN)' ? 'selected' : '' ?>>College of Nursing (CN)</option>
+                            <option value="College of Engineering (COE)" <?= $department === 'College of Engineering (COE)' ? 'selected' : '' ?>>College of Engineering (COE)</option>
+                            <option value="College of Professional Teacher Education (CPTED)" <?= $department === 'College of Professional Teacher Education (CPTED)' ? 'selected' : '' ?>>College of Professional Teacher Education (CPTED)</option>
+                            <option value="College of Science (CS)" <?= $department === 'College of Science (CS)' ? 'selected' : '' ?>>College of Science (CS)</option>
+                            <option value="College of Sports, Exercise and Recreation (CSER)" <?= $department === 'College of Sports, Exercise and Recreation (CSER)' ? 'selected' : '' ?>>College of Sports, Exercise and Recreation (CSER)</option>
+                            <option value="College of Social Sciences and Philosophy (CSSP)" <?= $department === 'College of Social Sciences and Philosophy (CSSP)' ? 'selected' : '' ?>>College of Social Sciences and Philosophy (CSSP)</option>
+                            <option value="Graduate School (GS)" <?= $department === 'Graduate School (GS)' ? 'selected' : '' ?>>Graduate School (GS)</option>
+                        </select>
                     </div>
 
                     <div class="form-group">

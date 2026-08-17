@@ -14,7 +14,6 @@ function initializeApp() {
 }
 
 document.addEventListener('DOMContentLoaded', initializeApp);
-document.addEventListener('turbo:load', initializeApp);
 
 /* ── Sidebar ─────────────────────────────────────────────── */
 function initSidebar() {
@@ -278,13 +277,7 @@ window.addEventListener('beforeunload', function(e) {
     }
 });
 
-document.addEventListener('turbo:before-visit', function(e) {
-    if (formChanged) {
-        if (!confirm('You have unsaved changes. Are you sure you want to leave?')) {
-            e.preventDefault();
-        }
-    }
-});
+
 
 /* ── Utility Functions ───────────────────────────────────── */
 function escapeHtml(text) {

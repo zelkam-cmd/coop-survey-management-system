@@ -49,6 +49,8 @@ CREATE TABLE `administrators` (
     `email` VARCHAR(255) DEFAULT NULL,
     `password_hash` VARCHAR(255) NOT NULL,
     `role` ENUM('super_admin', 'admin') NOT NULL DEFAULT 'admin',
+    `failed_login_attempts` INT NOT NULL DEFAULT 0,
+    `lockout_until` DATETIME DEFAULT NULL,
     `status` ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` DATETIME DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
