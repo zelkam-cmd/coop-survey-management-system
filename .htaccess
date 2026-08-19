@@ -1,5 +1,4 @@
 RewriteEngine On
-RewriteBase /CampusVoice/
 
 # Redirect to index.php for clean URLs
 # Skip if the request is for an existing file or directory

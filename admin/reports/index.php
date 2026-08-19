@@ -31,19 +31,19 @@ require_once __DIR__ . '/../../includes/header.php';
 <div class="dashboard-grid">
     <div>
         <!-- Available Reports Cards -->
-        <div class="card" style="margin-bottom: var(--space-6);">
+        <div class="card glass-card" style="margin-bottom: var(--space-6);">
             <div class="card-header">
                 <h3 class="card-title">Survey Summary & Detailed Reports</h3>
             </div>
             <div class="card-body" style="padding: 0;">
                 <div class="data-table-responsive">
-                    <table class="data-table">
+                    <table class="data-table" style="min-width: 580px;">
                         <thead>
                             <tr>
                                 <th>Survey Title</th>
                                 <th>Category</th>
                                 <th>Status</th>
-                                <th style="text-align: right;">Export / Print</th>
+                                <th style="text-align: right; white-space: nowrap;">Export / Print</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -52,8 +52,8 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <td class="font-semibold"><?= e($s['title']) ?></td>
                                 <td><?= getCategoryBadge($s['category']) ?></td>
                                 <td><?= getStatusBadge($s['status']) ?></td>
-                                <td style="text-align: right;">
-                                    <div style="display: inline-flex; gap: var(--space-2);">
+                                <td style="text-align: right; white-space: nowrap;">
+                                    <div style="display: inline-flex; gap: var(--space-2); align-items: center; justify-content: flex-end; flex-wrap: nowrap;">
                                         <a href="<?= BASE_URL ?>/admin/reports/<?= $s['survey_id'] ?>/print" target="_blank" class="btn btn-secondary btn-sm">
                                             🖨️ Print Report
                                         </a>
@@ -73,7 +73,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
     <div>
         <!-- Quick Report Types -->
-        <div class="card">
+        <div class="card glass-card">
             <div class="card-header">
                 <h3 class="card-title">Report Types Included</h3>
             </div>

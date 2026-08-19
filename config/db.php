@@ -5,12 +5,22 @@
  * Uses prepared statements exclusively for SQL injection prevention.
  */
 
-// Database credentials — adjust for your XAMPP/Laragon environment
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'campusvoice');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+// Database credentials — Auto-detect Localhost vs InfinityFree
+$isLocal = in_array($_SERVER['HTTP_HOST'] ?? 'localhost', ['localhost', '127.0.0.1', '::1']) || php_sapi_name() === 'cli';
+
+if ($isLocal) {
+    define('DB_HOST', 'localhost');
+    define('DB_NAME', 'campusvoice');
+    define('DB_USER', 'root');
+    define('DB_PASS', '');
+} else {
+    define('DB_HOST', 'sql208.infinityfree.com');
+    define('DB_NAME', 'if0_42571184_campusvoice');
+    define('DB_USER', 'if0_42571184');
+    define('DB_PASS', 'YOUR_INFINITYFREE_MYSQL_PASSWORD'); // Replace with your InfinityFree MySQL Password
+}
 define('DB_CHARSET', 'utf8mb4');
+
 
 /**
  * Get PDO database connection (singleton pattern)

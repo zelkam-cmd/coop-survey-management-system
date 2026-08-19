@@ -235,3 +235,125 @@ function renderPagination($pagination, $baseUrl) {
     $html .= '</div>';
     return $html;
 }
+
+/**
+ * Calculate age from birthdate (YYYY-MM-DD)
+ */
+function calculateAge($birthdate) {
+    if (empty($birthdate)) return null;
+    try {
+        $bday = new DateTime($birthdate);
+        $today = new DateTime('today');
+        return $bday->diff($today)->y;
+    } catch (Exception $e) {
+        return null;
+    }
+}
+
+/**
+ * Get student avatar image URL or null if fallback to initials
+ */
+function getStudentAvatarUrl($student) {
+    if (!empty($student['profile_photo'])) {
+        $filePath = __DIR__ . '/../' . ltrim($student['profile_photo'], '/');
+        if (file_exists($filePath)) {
+            return BASE_URL . '/' . ltrim($student['profile_photo'], '/');
+        }
+    }
+    return null;
+}
+
+/**
+ * Upload student passport/2x2 photo
+ * @return array ['success' => bool, 'path' => string|null, 'error' => string|null]
+ */
+function uploadStudentPhoto($file, $studentId) {
+    if (!isset($file) || $file['error'] === UPLOAD_ERR_NO_FILE) {
+        return ['success' => true, 'path' => null, 'error' => null];
+    }
+
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        return ['success' => false, 'path' => null, 'error' => 'File upload error occurred (code ' . $file['error'] . ').'];
+    }
+
+    // Max 3MB
+    if ($file['size'] > 3 * 1024 * 1024) {
+        return ['success' => false, 'path' => null, 'error' => 'Image size must not exceed 3MB.'];
+    }
+
+    // Verify MIME type using finfo
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($file['tmp_name']);
+    $allowedMimes = [
+        'image/jpeg' => 'jpg',
+        'image/png'  => 'png',
+        'image/webp' => 'webp',
+        'image/jpg'  => 'jpg'
+    ];
+
+    if (!isset($allowedMimes[$mime])) {
+        return ['success' => false, 'path' => null, 'error' => 'Invalid image format. Allowed formats: JPG, PNG, WEBP.'];
+    }
+
+    $ext = $allowedMimes[$mime];
+    $uploadDir = __DIR__ . '/../uploads/avatars/';
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0755, true);
+    }
+
+    $filename = 'student_' . (int)$studentId . '_' . time() . '.' . $ext;
+    $targetPath = $uploadDir . $filename;
+
+    if (move_uploaded_file($file['tmp_name'], $targetPath)) {
+        return ['success' => true, 'path' => 'uploads/avatars/' . $filename, 'error' => null];
+    }
+
+    return ['success' => false, 'path' => null, 'error' => 'Failed to save uploaded image.'];
+}
+
+/**
+ * Upload student digital signature image
+ * @return array ['success' => bool, 'path' => string|null, 'error' => string|null]
+ */
+function uploadStudentSignature($file, $studentId) {
+    if (!isset($file) || $file['error'] === UPLOAD_ERR_NO_FILE) {
+        return ['success' => true, 'path' => null, 'error' => null];
+    }
+
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        return ['success' => false, 'path' => null, 'error' => 'Signature upload error occurred.'];
+    }
+
+    if ($file['size'] > 2 * 1024 * 1024) {
+        return ['success' => false, 'path' => null, 'error' => 'Signature size must not exceed 2MB.'];
+    }
+
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($file['tmp_name']);
+    $allowedMimes = [
+        'image/jpeg' => 'jpg',
+        'image/png'  => 'png',
+        'image/webp' => 'webp',
+        'image/jpg'  => 'jpg'
+    ];
+
+    if (!isset($allowedMimes[$mime])) {
+        return ['success' => false, 'path' => null, 'error' => 'Invalid signature image format. Allowed: JPG, PNG, WEBP.'];
+    }
+
+    $ext = $allowedMimes[$mime];
+    $uploadDir = __DIR__ . '/../uploads/signatures/';
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0755, true);
+    }
+
+    $filename = 'sig_' . (int)$studentId . '_' . time() . '.' . $ext;
+    $targetPath = $uploadDir . $filename;
+
+    if (move_uploaded_file($file['tmp_name'], $targetPath)) {
+        return ['success' => true, 'path' => 'uploads/signatures/' . $filename, 'error' => null];
+    }
+
+    return ['success' => false, 'path' => null, 'error' => 'Failed to save uploaded signature.'];
+}
+

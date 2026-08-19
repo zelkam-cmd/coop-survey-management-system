@@ -28,9 +28,9 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<div class="data-table-wrapper">
+<div class="data-table-wrapper glass-card">
     <div class="data-table-responsive">
-        <table class="data-table">
+        <table class="data-table" style="min-width: 600px;">
             <thead>
                 <tr>
                     <th>Timestamp</th>

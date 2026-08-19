@@ -100,16 +100,16 @@ require_once __DIR__ . '/../../includes/header.php';
     </div>
 
     <div class="data-table-responsive">
-        <table class="data-table">
+        <table class="data-table" style="min-width: 820px;">
             <thead>
                 <tr>
                     <th>Title & Description</th>
+                    <th style="text-align: left; white-space: nowrap;">Actions</th>
                     <th>Category</th>
                     <th>Status</th>
                     <th>Questions</th>
                     <th>Responses</th>
                     <th>Schedule</th>
-                    <th style="text-align: right;">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -131,16 +131,8 @@ require_once __DIR__ . '/../../includes/header.php';
                                 <?= e($s['description']) ?>
                             </div>
                         </td>
-                        <td><?= getCategoryBadge($s['category']) ?></td>
-                        <td><?= getStatusBadge($s['status']) ?></td>
-                        <td><span class="badge badge-gray"><?= $s['question_count'] ?> Qs</span></td>
-                        <td><span class="font-semibold"><?= $s['response_count'] ?></span></td>
-                        <td style="font-size: var(--font-size-xs); color: var(--color-text-secondary);">
-                            <div>Open: <?= formatDate($s['open_date']) ?></div>
-                            <div>Close: <?= formatDate($s['close_date']) ?></div>
-                        </td>
-                        <td style="text-align: right;">
-                            <div style="display: inline-flex; gap: var(--space-1);">
+                        <td style="text-align: left; white-space: nowrap;">
+                            <div style="display: inline-flex; gap: 6px; align-items: center; justify-content: flex-start; flex-wrap: nowrap;">
                                 <a href="<?= BASE_URL ?>/admin/surveys/<?= $s['survey_id'] ?>/questions" class="btn btn-secondary btn-sm" data-tooltip="Manage Questions">
                                     Questions
                                 </a>
@@ -153,6 +145,14 @@ require_once __DIR__ . '/../../includes/header.php';
                                 </button>
                                 <?php endif; ?>
                             </div>
+                        </td>
+                        <td><?= getCategoryBadge($s['category']) ?></td>
+                        <td><?= getStatusBadge($s['status']) ?></td>
+                        <td><span class="badge badge-gray"><?= $s['question_count'] ?> Qs</span></td>
+                        <td><span class="font-semibold"><?= $s['response_count'] ?></span></td>
+                        <td style="font-size: var(--font-size-xs); color: var(--color-text-secondary);">
+                            <div>Open: <?= formatDate($s['open_date']) ?></div>
+                            <div>Close: <?= formatDate($s['close_date']) ?></div>
                         </td>
                     </tr>
                     <?php endforeach; ?>

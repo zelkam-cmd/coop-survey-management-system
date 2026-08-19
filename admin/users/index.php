@@ -33,7 +33,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
 <div class="data-table-wrapper glass-card">
     <div class="data-table-responsive">
-        <table class="data-table">
+        <table class="data-table" style="min-width: 650px;">
             <thead>
                 <tr>
                     <th>Username</th>
@@ -42,7 +42,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     <th>Role</th>
                     <th>Status</th>
                     <th>Created At</th>
-                    <th style="text-align: right;">Actions</th>
+                    <th style="text-align: right; white-space: nowrap;">Actions</th>
                 </tr>
             </thead>
             <tbody>
