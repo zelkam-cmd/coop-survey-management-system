@@ -11,18 +11,37 @@ SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
--- Drop database if exists and recreate
-DROP DATABASE IF EXISTS `campusvoice`;
-CREATE DATABASE `campusvoice` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `campusvoice`;
+-- Drop database if exists and recreate (disabled on shared web hosting)
+-- DROP DATABASE IF EXISTS `campusvoice`;
+-- CREATE DATABASE `campusvoice` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- USE `campusvoice`;
+
 
 -- ============================================================
--- TABLE 1: students
+-- TABLE 1: students (Complete Demographic & Personal Information)
 -- ============================================================
 CREATE TABLE `students` (
     `student_id` INT AUTO_INCREMENT PRIMARY KEY,
     `student_number` VARCHAR(50) NOT NULL,
     `full_name` VARCHAR(150) NOT NULL,
+    `first_name` VARCHAR(100) NOT NULL DEFAULT '',
+    `middle_name` VARCHAR(100) DEFAULT NULL,
+    `last_name` VARCHAR(100) NOT NULL DEFAULT '',
+    `extension_name` VARCHAR(20) DEFAULT NULL,
+    `civil_status` ENUM('Single', 'Married', 'Widowed', 'Separated') NOT NULL DEFAULT 'Single',
+    `birthdate` DATE DEFAULT NULL,
+    `age` INT DEFAULT NULL,
+    `address` TEXT DEFAULT NULL,
+    `occupation` VARCHAR(100) DEFAULT 'Student',
+    `employer` VARCHAR(150) DEFAULT NULL,
+    `employer_address` TEXT DEFAULT NULL,
+    `father_name` VARCHAR(150) DEFAULT NULL,
+    `mother_name` VARCHAR(150) DEFAULT NULL,
+    `spouse_name` VARCHAR(150) DEFAULT NULL,
+    `spouse_occupation` VARCHAR(100) DEFAULT NULL,
+    `spouse_employer` VARCHAR(150) DEFAULT NULL,
+    `profile_photo` VARCHAR(255) DEFAULT NULL,
+    `signature_image` VARCHAR(255) DEFAULT NULL,
     `email` VARCHAR(255) DEFAULT NULL,
     `password_hash` VARCHAR(255) NOT NULL,
     `must_change_password` TINYINT(1) NOT NULL DEFAULT 1,
@@ -40,6 +59,35 @@ CREATE TABLE `students` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================================
+-- TABLE 1B: student_dependents (Children / Dependents)
+-- ============================================================
+CREATE TABLE `student_dependents` (
+    `dependent_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `student_id` INT NOT NULL,
+    `child_name` VARCHAR(150) NOT NULL,
+    `child_age` INT NOT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_student_id` (`student_id`),
+    CONSTRAINT `fk_dependents_student` FOREIGN KEY (`student_id`) 
+        REFERENCES `students`(`student_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
+-- TABLE 1C: student_references (2 Character / Academic References)
+-- ============================================================
+CREATE TABLE `student_references` (
+    `reference_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `student_id` INT NOT NULL,
+    `reference_name` VARCHAR(150) NOT NULL,
+    `relationship_or_affiliation` VARCHAR(100) DEFAULT 'BulSU Student / Faculty',
+    `contact_number` VARCHAR(50) NOT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_student_id` (`student_id`),
+    CONSTRAINT `fk_references_student` FOREIGN KEY (`student_id`) 
+        REFERENCES `students`(`student_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
 -- TABLE 2: administrators
 -- ============================================================
 CREATE TABLE `administrators` (
@@ -49,6 +97,8 @@ CREATE TABLE `administrators` (
     `email` VARCHAR(255) DEFAULT NULL,
     `password_hash` VARCHAR(255) NOT NULL,
     `role` ENUM('super_admin', 'admin') NOT NULL DEFAULT 'admin',
+    `failed_login_attempts` INT NOT NULL DEFAULT 0,
+    `lockout_until` DATETIME DEFAULT NULL,
     `status` ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` DATETIME DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
@@ -209,15 +259,26 @@ INSERT INTO `administrators` (`username`, `full_name`, `email`, `password_hash`,
 
 -- --------------------------------------------------------
 -- Students (default password = student number, must change on first login)
--- All passwords below hash to their respective student_number values
--- For demo, we use a common hash for 'password' - in production, each would match their student number
 -- --------------------------------------------------------
-INSERT INTO `students` (`student_number`, `full_name`, `email`, `password_hash`, `must_change_password`, `department`, `year_level`, `status`) VALUES
-('STU-2024-001', 'Ana Marie Reyes', 'ana.reyes@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, 'Computer Science', '3rd Year', 'active'),
-('STU-2024-002', 'Carlos Miguel Torres', 'carlos.torres@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, 'Information Technology', '2nd Year', 'active'),
-('STU-2024-003', 'Maria Isabella Garcia', 'maria.garcia@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, 'Business Administration', '4th Year', 'active'),
-('STU-2024-004', 'James Patrick Cruz', 'james.cruz@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 'Engineering', '1st Year', 'active'),
-('STU-2024-005', 'Sofia Angelica Santos', 'sofia.santos@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 'Education', '3rd Year', 'active');
+INSERT INTO `students` (`student_number`, `full_name`, `first_name`, `middle_name`, `last_name`, `extension_name`, `civil_status`, `birthdate`, `age`, `address`, `contact_number`, `email`, `password_hash`, `must_change_password`, `department`, `year_level`, `status`) VALUES
+('STU-2024-001', 'Ana Marie Reyes', 'Ana Marie', 'Santos', 'Reyes', NULL, 'Single', '2003-04-12', 21, 'Guinhawa, City of Malolos, Bulacan', '09171112233', 'ana.reyes@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, 'College of Information and Communications Technology (CICT)', '3rd Year', 'active'),
+('STU-2024-002', 'Carlos Miguel Torres', 'Carlos Miguel', 'Luna', 'Torres', NULL, 'Single', '2004-09-20', 20, 'Mojon, City of Malolos, Bulacan', '09182223344', 'carlos.torres@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, 'College of Information and Communications Technology (CICT)', '2nd Year', 'active'),
+('STU-2024-003', 'Maria Isabella Garcia', 'Maria Isabella', 'Cruz', 'Garcia', NULL, 'Single', '2002-11-05', 22, 'Tikay, City of Malolos, Bulacan', '09193334455', 'maria.garcia@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, 'College of Business Education and Accountancy (CBEA)', '4th Year', 'active'),
+('STU-2024-004', 'James Patrick Cruz', 'James Patrick', 'Flores', 'Cruz', 'Jr.', 'Single', '2005-02-18', 19, 'Catmon, City of Malolos, Bulacan', '09204445566', 'james.cruz@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 'College of Engineering (COE)', '1st Year', 'active'),
+('STU-2024-005', 'Sofia Angelica Santos', 'Sofia Angelica', 'Mendoza', 'Santos', NULL, 'Single', '2003-08-30', 21, 'San Gabriel, City of Malolos, Bulacan', '09215556677', 'sofia.santos@student.edu', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 'College of Science (CS)', '3rd Year', 'active');
+
+-- Sample References for Demo Students
+INSERT INTO `student_references` (`student_id`, `reference_name`, `relationship_or_affiliation`, `contact_number`) VALUES
+(1, 'Prof. Ronald De Jesus', 'Faculty Adviser / Instructor', '09171234567'),
+(1, 'Engr. Sarah Mendoza', 'Department Chair', '09189876543'),
+(2, 'Dr. Arnaldo Santos', 'Academic Dean', '09172223344'),
+(2, 'Prof. Elena Ramos', 'Professor / Mentor', '09183334455'),
+(3, 'Prof. Ferdinand Cruz', 'Program Coordinator', '09174445566'),
+(3, 'Ms. Jessica Reyes', 'Cooperative Adviser', '09185556677'),
+(4, 'Engr. Roberto Torres', 'Senior Lecturer', '09176667788'),
+(4, 'Prof. Grace Garcia', 'Faculty Adviser', '09187778899'),
+(5, 'Dr. Carmela Bautista', 'Department Chair', '09178889900'),
+(5, 'Prof. Michael Tan', 'Instructor', '09189990011');
 
 -- --------------------------------------------------------
 -- Surveys

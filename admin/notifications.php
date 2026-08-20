@@ -66,17 +66,17 @@ require_once __DIR__ . '/../includes/header.php';
         <?php else: ?>
             <div class="notification-list">
                 <?php foreach ($announcements as $ann): ?>
-                <div class="notification-item">
-                    <div class="notification-icon" style="background: var(--color-primary-lighter); color: var(--color-primary);">
+                <div class="notification-item" style="padding: 16px 20px; gap: 16px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: flex-start;">
+                    <div class="notification-icon" style="background: rgba(2, 132, 199, 0.1); color: var(--color-primary); flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     </div>
-                    <div class="notification-content">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <div class="notification-title"><?= e($ann['title']) ?></div>
-                            <span class="badge badge-info">Target: <?= e($ann['target']) ?></span>
+                    <div class="notification-content" style="flex: 1; min-width: 0;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 4px;">
+                            <div class="notification-title" style="font-weight: 700; font-size: 15px; color: #0f172a;"><?= e($ann['title']) ?></div>
+                            <span class="badge badge-info" style="flex-shrink: 0;">Target: <?= e($ann['target']) ?></span>
                         </div>
-                        <div class="notification-text"><?= e($ann['content']) ?></div>
-                        <div class="notification-time"><?= formatDateTime($ann['created_at']) ?></div>
+                        <div class="notification-text" style="word-break: break-word; line-height: 1.5; color: #475569; font-size: 13.5px;"><?= e($ann['content']) ?></div>
+                        <div class="notification-time" style="margin-top: 6px; font-size: 12px; color: #94a3b8;"><?= formatDateTime($ann['created_at']) ?></div>
                     </div>
                 </div>
                 <?php endforeach; ?>

@@ -213,8 +213,8 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <div class="dashboard-grid">
-    <!-- Main Left Column (Align Items Start Prevents Artificial White Space) -->
-    <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+    <!-- Main Left Column -->
+    <div style="display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; width: 100%;">
 
         <!-- ANNOUNCEMENT MANAGEMENT GLASS CARD -->
         <div class="card glass-card">
@@ -234,14 +234,14 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                 <?php else: ?>
                     <div class="data-table-responsive">
-                        <table class="data-table">
+                        <table class="data-table" style="min-width: 620px;">
                             <thead>
                                 <tr>
                                     <th>Announcement</th>
                                     <th>Audience</th>
                                     <th>Status</th>
                                     <th>Date Published</th>
-                                    <th style="text-align: right;">Actions</th>
+                                    <th style="text-align: right; white-space: nowrap;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -275,9 +275,9 @@ require_once __DIR__ . '/../includes/header.php';
                                         <td style="font-size: var(--font-size-xs); color: var(--color-text-secondary);">
                                             <?= formatDate($ann['created_at']) ?>
                                         </td>
-                                        <td style="text-align: right;">
+                                        <td style="text-align: right; white-space: nowrap;">
                                             <div
-                                                style="display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end;">
+                                                style="display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: nowrap;">
                                                 <button type="button" class="btn btn-secondary btn-sm"
                                                     onclick="editAnnouncement(<?= htmlspecialchars(json_encode($ann)) ?>)">
                                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
@@ -412,14 +412,14 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <div class="card-body" style="padding: 0;">
                 <div class="data-table-responsive">
-                    <table class="data-table">
+                    <table class="data-table" style="min-width: 620px;">
                         <thead>
                             <tr>
                                 <th>Title & Category</th>
                                 <th>Status</th>
                                 <th>Responses</th>
                                 <th>Closing Date</th>
-                                <th style="text-align: right;">Action</th>
+                                <th style="text-align: right; white-space: nowrap;">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -440,9 +440,9 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td style="font-size: var(--font-size-xs); color: var(--color-text-secondary);">
                                         <?= formatDate($s['close_date']) ?>
                                     </td>
-                                    <td style="text-align: right;">
+                                    <td style="text-align: right; white-space: nowrap;">
                                         <div
-                                            style="display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end;">
+                                            style="display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: nowrap;">
                                             <a href="<?= BASE_URL ?>/admin/results/<?= $s['survey_id'] ?>"
                                                 class="btn btn-primary btn-sm">
                                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
@@ -495,8 +495,8 @@ require_once __DIR__ . '/../includes/header.php';
 
     </div> <!-- End Main Column -->
 
-    <!-- Sidebar Right Column (Align Items Start Prevents Whitespace) -->
-    <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+    <!-- Sidebar Right Column -->
+    <div style="display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; width: 100%;">
 
         <!-- NEW MODULE 3: QUICK ACTIONS PANEL -->
         <!-- ADMINISTRATIVE ACTIONS GLASS CARD -->
@@ -584,8 +584,8 @@ require_once __DIR__ . '/../includes/header.php';
                                     Survey: <?= e($c['survey_title']) ?></div>
                             </div>
                         </div>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -595,13 +595,13 @@ require_once __DIR__ . '/../includes/header.php';
                 <h3 class="card-title">🎓 Department Engagement</h3>
             </div>
             <div class="card-body">
-                    <?php foreach ($departmentStats as $dept): ?>
+                <?php foreach ($departmentStats as $dept): ?>
                     <div style="margin-bottom: 14px;">
                         <div
                             style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px;">
                             <span><?= e($dept['department']) ?></span>
                             <span style="color: var(--color-primary);"><?= $dept['active_dept_respondents'] ?> /
-                                    <?= $dept['total_dept_students'] ?></span>
+                                <?= $dept['total_dept_students'] ?></span>
                         </div>
                         <div
                             style="width: 100%; height: 6px; background: rgba(226, 232, 240, 0.7); border-radius: var(--radius-full); overflow: hidden;">
@@ -610,7 +610,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </div>
                         </div>
                     </div>
-                    <?php endforeach; ?>
+                <?php endforeach; ?>
             </div>
         </div>
 
@@ -621,7 +621,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <div class="card-body">
                 <div class="activity-feed">
-                        <?php foreach ($activityLogs as $log): ?>
+                    <?php foreach ($activityLogs as $log): ?>
                         <div style="display: flex; gap: 12px; margin-bottom: 12px;">
                             <div
                                 style="width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--color-primary);">
@@ -632,14 +632,14 @@ require_once __DIR__ . '/../includes/header.php';
                             </div>
                             <div>
                                 <div style="font-size: var(--font-size-xs); font-weight: 700; color: #0f172a;">
-                                        <?= e($log['description'] ?: $log['action']) ?>
+                                    <?= e($log['description'] ?: $log['action']) ?>
                                 </div>
                                 <div style="font-size: 11px; color: var(--color-text-tertiary);">
-                                            <?= timeAgo($log['created_at']) ?>
+                                    <?= timeAgo($log['created_at']) ?>
                                 </div>
                             </div>
                         </div>
-                                <?php endforeach; ?>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </div>
@@ -655,7 +655,7 @@ require_once __DIR__ . '/../includes/header.php';
             <button type="button" class="modal-close" onclick="closeAnnouncementModal()">&times;</button>
         </div>
         <form action="<?= BASE_URL ?>/admin/announcements/action" method="POST" id="announcement-form">
-                        <?php csrfField(); ?>
+            <?php csrfField(); ?>
             <input type="hidden" name="action" id="announcement-action" value="create">
             <input type="hidden" name="announcement_id" id="announcement-id" value="">
 
@@ -728,4 +728,4 @@ require_once __DIR__ . '/../includes/header.php';
     });
 </script>
 
-            <?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -63,6 +63,11 @@ switch ($route) {
         require_once __DIR__ . '/student/profile.php';
         break;
 
+    case 'student/print-profile':
+    case 'student/print_profile':
+        require_once __DIR__ . '/student/print_profile.php';
+        break;
+
     // ── Admin Pages ─────────────────────────────────────
     case 'admin/dashboard':
         require_once __DIR__ . '/admin/dashboard.php';
@@ -89,6 +94,10 @@ switch ($route) {
         require_once __DIR__ . '/admin/students/reset_password.php';
         break;
 
+    case 'admin/students/delete':
+        require_once __DIR__ . '/admin/students/delete.php';
+        break;
+
     case 'admin/results':
         require_once __DIR__ . '/admin/results/index.php';
         break;
@@ -99,6 +108,10 @@ switch ($route) {
 
     case 'admin/reports':
         require_once __DIR__ . '/admin/reports/index.php';
+        break;
+
+    case 'admin/reports/export_analytics':
+        require_once __DIR__ . '/admin/reports/export_analytics.php';
         break;
 
     case 'admin/users':
@@ -174,9 +187,18 @@ switch ($route) {
         } elseif (preg_match('/^admin\/students\/(\d+)$/', $route, $matches)) {
             $_GET['id'] = $matches[1];
             require_once __DIR__ . '/admin/students/detail.php';
+        } elseif (preg_match('/^admin\/students\/(\d+)\/edit$/', $route, $matches)) {
+            $_GET['id'] = $matches[1];
+            require_once __DIR__ . '/admin/students/edit.php';
+        } elseif (preg_match('/^admin\/students\/(\d+)\/print$/', $route, $matches)) {
+            $_GET['id'] = $matches[1];
+            require_once __DIR__ . '/admin/students/print.php';
         } elseif (preg_match('/^admin\/students\/(\d+)\/reset-password$/', $route, $matches)) {
             $_GET['id'] = $matches[1];
             require_once __DIR__ . '/admin/students/reset_password.php';
+        } elseif (preg_match('/^admin\/students\/(\d+)\/delete$/', $route, $matches)) {
+            $_GET['id'] = $matches[1];
+            require_once __DIR__ . '/admin/students/delete.php';
         } elseif (preg_match('/^admin\/users\/(\d+)\/edit$/', $route, $matches)) {
             $_GET['id'] = $matches[1];
             require_once __DIR__ . '/admin/users/edit.php';

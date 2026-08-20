@@ -12,9 +12,17 @@ define('APP_SCHOOL', 'Bulacan State University');
 define('APP_SUPPORT_EMAIL', 'support@campusvoice.edu');
 
 // ── Base URL (auto-detect) ────────────────────────────────
-$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') 
+    || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' 
+    || ($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '') === 'on';
+$protocol = $isHttps ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-define('BASE_URL', $protocol . '://' . $host . '/CampusVoice');
+$basePath = (stristr($_SERVER['SCRIPT_NAME'] ?? '', '/CampusVoice') !== false) ? '/CampusVoice' : '';
+define('BASE_URL', $protocol . '://' . $host . $basePath);
+
+
+
+
 
 // ── Session Settings ──────────────────────────────────────
 define('SESSION_TIMEOUT', 1200); // 20 minutes in seconds

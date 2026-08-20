@@ -49,6 +49,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Password must contain at least one lowercase letter.';
     } elseif (!preg_match('/[0-9]/', $newPassword)) {
         $error = 'Password must contain at least one number.';
+    } elseif (!preg_match('/[^a-zA-Z0-9]/', $newPassword)) {
+        $error = 'Password must contain at least one special character.';
     } elseif ($newPassword !== $confirmPassword) {
         $error = 'Passwords do not match.';
     } else {
@@ -111,14 +113,16 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div style="max-width: 520px;">
     <div class="card">
-        <div class="card-header">
-            <h2 class="card-title">
-                <?php if ($isForced): ?>
-                    🔒 Set Your New Password
-                <?php else: ?>
-                    Change Password
-                <?php endif; ?>
-            </h2>
+        <div class="card-header" style="border-bottom: none; padding-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="background: #eff6ff; color: #3b82f6; padding: 10px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9.243 2 7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5zm6 10v8H6v-8h12zm-9-2V7c0-1.654 1.346-3 3-3s3 1.346 3 3v3H9z"/></svg>
+                </div>
+                <h2 class="card-title" style="margin: 0; font-size: 18px; font-weight: 700; color: #1e293b;">
+                    Password Settings
+                </h2>
+            </div>
+            <div style="height: 1px; background: #f1f5f9; margin-top: 20px; width: 100%;"></div>
         </div>
         <div class="card-body">
             <?php if ($isForced): ?>
@@ -144,9 +148,9 @@ require_once __DIR__ . '/../includes/header.php';
                 
                 <?php if (!$isForced): ?>
                 <div class="form-group">
-                    <label for="current_password" class="form-label">Current Password <span class="required">*</span></label>
+                    <label for="current_password" class="form-label" style="font-size: 13px; font-weight: 600; color: #64748b; margin-bottom: 8px; display: block;">Current Password</label>
                     <div style="position: relative;">
-                        <input type="password" id="current_password" name="current_password" class="form-input" required autocomplete="current-password" style="padding-right: 44px;">
+                        <input type="password" id="current_password" name="current_password" class="form-input" required autocomplete="current-password" style="padding-right: 44px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
                         <button type="button" class="btn-icon" 
                                 style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); display: flex; align-items: center; justify-content: center; height: 100%;"
                                 onclick="togglePasswordVisibility('current_password', this)"
@@ -157,11 +161,10 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
                 <?php endif; ?>
 
-                <div class="form-group">
-                    <label for="new_password" class="form-label">New Password <span class="required">*</span></label>
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label for="new_password" class="form-label" style="font-size: 13px; font-weight: 600; color: #64748b; margin-bottom: 8px; display: block;">New Password</label>
                     <div style="position: relative;">
-                        <input type="password" id="new_password" name="new_password" class="form-input" required 
-                               data-minlength="<?= PASSWORD_MIN_LENGTH ?>" autocomplete="new-password" style="padding-right: 44px;">
+                        <input type="password" id="new_password" name="new_password" class="form-input" required autocomplete="new-password" style="padding-right: 44px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;" onkeyup="checkPasswordStrength()">
                         <button type="button" class="btn-icon" 
                                 style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); display: flex; align-items: center; justify-content: center; height: 100%;"
                                 onclick="togglePasswordVisibility('new_password', this)"
@@ -169,13 +172,17 @@ require_once __DIR__ . '/../includes/header.php';
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                         </button>
                     </div>
-                    <div class="form-hint">Must be at least <?= PASSWORD_MIN_LENGTH ?> characters with uppercase, lowercase, and a number.</div>
+                    
+                    <div style="height: 4px; background: #e2e8f0; margin-top: 8px; border-radius: 2px; overflow: hidden;">
+                        <div id="strength-bar" style="height: 100%; width: 0%; background: #ef4444; transition: all 0.3s ease;"></div>
+                    </div>
+                    <div id="strength-text" style="color: #ef4444; font-size: 12px; font-weight: 600; margin-top: 4px;">Very Weak</div>
                 </div>
 
-                <div class="form-group">
-                    <label for="confirm_password" class="form-label">Confirm New Password <span class="required">*</span></label>
+                <div class="form-group" style="margin-top: 16px;">
+                    <label for="confirm_password" class="form-label" style="font-size: 13px; font-weight: 600; color: #64748b; margin-bottom: 8px; display: block;">Confirm New Password</label>
                     <div style="position: relative;">
-                        <input type="password" id="confirm_password" name="confirm_password" class="form-input" required autocomplete="new-password" style="padding-right: 44px;">
+                        <input type="password" id="confirm_password" name="confirm_password" class="form-input" required autocomplete="new-password" style="padding-right: 44px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;" onkeyup="checkPasswordStrength()">
                         <button type="button" class="btn-icon" 
                                 style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); display: flex; align-items: center; justify-content: center; height: 100%;"
                                 onclick="togglePasswordVisibility('confirm_password', this)"
@@ -183,12 +190,27 @@ require_once __DIR__ . '/../includes/header.php';
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                         </button>
                     </div>
+                    <div id="match-text" style="color: #ef4444; font-size: 12px; font-weight: 600; margin-top: 4px; display: none;">Passwords do not match</div>
                 </div>
 
-                <div style="display: flex; gap: var(--space-3); margin-top: var(--space-6);">
-                    <button type="submit" class="btn btn-primary">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        Change Password
+                <div style="background: #f8fafc; padding: 16px; border-radius: 8px; margin-top: 24px; margin-bottom: 24px;">
+                    <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; margin-bottom: 12px; color: #334155;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Password Requirements:
+                    </div>
+                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 2;">
+                        <li id="req-length" style="color: #ef4444;">● At least <?= PASSWORD_MIN_LENGTH ?> characters</li>
+                        <li id="req-upper" style="color: #ef4444;">● At least 1 uppercase letter</li>
+                        <li id="req-lower" style="color: #ef4444;">● At least 1 lowercase letter</li>
+                        <li id="req-number" style="color: #ef4444;">● At least 1 number</li>
+                        <li id="req-special" style="color: #ef4444;">● At least 1 special character</li>
+                    </ul>
+                </div>
+
+                <div style="display: flex; gap: var(--space-3);">
+                    <button type="submit" id="submit-btn" class="btn btn-primary" style="background: #1d4ed8; color: white; border: none; border-radius: 6px; padding: 10px 24px; font-weight: 600;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        Update Password
                     </button>
                     <?php if (!$isForced): ?>
                     <a href="<?= BASE_URL ?>/<?= getCurrentRole() === ROLE_STUDENT ? 'student' : 'admin' ?>/dashboard" class="btn btn-secondary">Cancel</a>
@@ -207,9 +229,98 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <script>
+    function updateReq(id, valid) {
+        const el = document.getElementById(id);
+        if (valid) {
+            el.style.color = '#10b981'; // Green
+        } else {
+            el.style.color = '#ef4444'; // Red
+        }
+    }
+
+    function checkPasswordStrength() {
+        const pwd = document.getElementById('new_password').value;
+        const confirm = document.getElementById('confirm_password').value;
+        const minLen = <?= PASSWORD_MIN_LENGTH ?>;
+        
+        const hasLength = pwd.length >= minLen;
+        const hasUpper = /[A-Z]/.test(pwd);
+        const hasLower = /[a-z]/.test(pwd);
+        const hasNumber = /[0-9]/.test(pwd);
+        const hasSpecial = /[^A-Za-z0-9]/.test(pwd);
+
+        updateReq('req-length', hasLength);
+        updateReq('req-upper', hasUpper);
+        updateReq('req-lower', hasLower);
+        updateReq('req-number', hasNumber);
+        updateReq('req-special', hasSpecial);
+
+        let strength = 0;
+        if (hasLength) strength++;
+        if (hasUpper) strength++;
+        if (hasLower) strength++;
+        if (hasNumber) strength++;
+        if (hasSpecial) strength++;
+
+        const bar = document.getElementById('strength-bar');
+        const text = document.getElementById('strength-text');
+        
+        let width = (strength / 5) * 100;
+        bar.style.width = width + '%';
+
+        if (strength <= 1) {
+            bar.style.background = '#ef4444';
+            text.style.color = '#ef4444';
+            text.textContent = 'Very Weak';
+        } else if (strength <= 3) {
+            bar.style.background = '#f59e0b';
+            text.style.color = '#f59e0b';
+            text.textContent = 'Medium';
+        } else if (strength === 4) {
+            bar.style.background = '#10b981';
+            text.style.color = '#10b981';
+            text.textContent = 'Strong';
+        } else {
+            bar.style.background = '#10b981';
+            text.style.color = '#10b981';
+            text.textContent = 'Very Strong';
+        }
+        
+        if (pwd === '') {
+            bar.style.width = '0%';
+            text.textContent = '';
+        }
+
+        const matchText = document.getElementById('match-text');
+        if (confirm !== '') {
+            matchText.style.display = 'block';
+            if (pwd === confirm) {
+                matchText.style.color = '#10b981';
+                matchText.textContent = 'Passwords match';
+            } else {
+                matchText.style.color = '#ef4444';
+                matchText.textContent = 'Passwords do not match';
+            }
+        } else {
+            matchText.style.display = 'none';
+        }
+    }
+
     document.getElementById('change-password-form').addEventListener('submit', function(e) {
-        if (!validateForm('change-password-form')) {
+        const pwd = document.getElementById('new_password').value;
+        const confirm = document.getElementById('confirm_password').value;
+        const minLen = <?= PASSWORD_MIN_LENGTH ?>;
+        
+        const hasLength = pwd.length >= minLen;
+        const hasUpper = /[A-Z]/.test(pwd);
+        const hasLower = /[a-z]/.test(pwd);
+        const hasNumber = /[0-9]/.test(pwd);
+        const hasSpecial = /[^A-Za-z0-9]/.test(pwd);
+
+        if (!hasLength || !hasUpper || !hasLower || !hasNumber || !hasSpecial || pwd !== confirm) {
             e.preventDefault();
+            // Just trigger the visual update so user sees what is missing
+            checkPasswordStrength();
         }
     });
 </script>

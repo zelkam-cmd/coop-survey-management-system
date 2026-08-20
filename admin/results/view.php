@@ -73,7 +73,14 @@ require_once __DIR__ . '/../../includes/header.php';
     </div>
     <div class="content-actions">
         <a href="<?= BASE_URL ?>/admin/results/compute?id=<?= $surveyId ?>" class="btn btn-secondary btn-sm">🔄 Refresh Results</a>
-        <a href="<?= BASE_URL ?>/admin/reports/<?= $surveyId ?>/print" class="btn btn-primary btn-sm" target="_blank">Print Report 🖨️</a>
+        <div class="dropdown" style="display: inline-block;">
+            <button class="btn btn-primary btn-sm">Export / Print ▾</button>
+            <div class="dropdown-menu">
+                <a href="<?= BASE_URL ?>/admin/reports/<?= $surveyId ?>/print" target="_blank" class="dropdown-item">🖨️ Print</a>
+                <a href="<?= BASE_URL ?>/admin/reports/<?= $surveyId ?>/print" target="_blank" class="dropdown-item">📄 Export PDF</a>
+                <a href="<?= BASE_URL ?>/admin/reports/export?id=<?= $surveyId ?>" class="dropdown-item">📥 Export CSV</a>
+            </div>
+        </div>
     </div>
 </div>
 

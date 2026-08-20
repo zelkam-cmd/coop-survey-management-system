@@ -6,6 +6,7 @@
  */
 
 require_once __DIR__ . '/../config/constants.php';
+require_once __DIR__ . '/../utils/helpers.php';
 $currentRole = getCurrentRole();
 $userName = getCurrentUserName();
 $userInitials = '';
@@ -14,6 +15,19 @@ if ($userName) {
     $userInitials = strtoupper(substr($parts[0], 0, 1));
     if (count($parts) > 1) {
         $userInitials .= strtoupper(substr(end($parts), 0, 1));
+    }
+}
+
+$avatarUrl = null;
+if (isLoggedIn() && $currentRole === ROLE_STUDENT) {
+    $pdo = db();
+    $userId = getCurrentUserId();
+    $stmt = $pdo->prepare("SELECT profile_photo FROM students WHERE student_id = ?");
+    $stmt->execute([$userId]);
+    $photo = $stmt->fetchColumn();
+    if ($photo) {
+        // Assume getStudentAvatarUrl is available from helpers.php
+        $avatarUrl = getStudentAvatarUrl(['profile_photo' => $photo]);
     }
 }
 ?>
@@ -31,10 +45,7 @@ if ($userName) {
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-    
-    <!-- Turbo (Hotwire) SPA Router -->
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.4/dist/turbo.es2017-esm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <!-- CSS Cache-Busted -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variables.css?v=<?= time() ?>">
@@ -45,13 +56,6 @@ if ($userName) {
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/responsive.css?v=<?= time() ?>">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/print.css?v=<?= time() ?>">
     <style>
-        /* Turbo Progress Bar Customization */
-        .turbo-progress-bar {
-            height: 4px;
-            background: linear-gradient(90deg, #38BDF8, #8B5CF6, #EC4899);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.8), 0 0 5px rgba(236, 72, 153, 0.8);
-            z-index: 9999;
-        }
 
         /* GUARANTEED CRITICAL STYLES FOR INSTANT RENDERING */
         body {
@@ -150,7 +154,13 @@ if ($userName) {
                                 <div class="header-profile-name"><?= htmlspecialchars($userName ?? 'User') ?></div>
                                 <div class="header-profile-role"><?= $currentRole === ROLE_STUDENT ? 'Student' : ((isset($_SESSION['admin_role']) && $_SESSION['admin_role'] === 'super_admin') ? 'Head Admin' : 'Administrator') ?></div>
                             </div>
-                            <div class="avatar"><?= htmlspecialchars($userInitials) ?></div>
+                            <?php if (!empty($avatarUrl)): ?>
+                                <div class="avatar" style="background: transparent; overflow: hidden;">
+                                    <img src="<?= htmlspecialchars($avatarUrl) ?>" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            <?php else: ?>
+                                <div class="avatar"><?= htmlspecialchars($userInitials) ?></div>
+                            <?php endif; ?>
                         </div>
                         <div class="dropdown-menu">
                             <a href="<?= BASE_URL ?>/<?= $currentRole === ROLE_STUDENT ? 'student' : 'admin' ?>/profile" class="dropdown-item">

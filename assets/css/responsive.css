@@ -3,97 +3,115 @@
    Supports 320px Small Mobile to 1920px+ Ultra-Wide Desktop
    ============================================================ */
 
-/* ── 1. Ultra-Wide Desktop (≥1920px) ─────────────────────── */
-@media (min-width: 1920px) {
-    .app-content {
-        max-width: 1680px;
-        margin: 0 auto;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 28px;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: 2fr 1fr;
-        gap: 28px;
-    }
-
-    .survey-grid {
-        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-        gap: 28px;
-    }
+/* ── Base Structural Table & Grid Containment ────────────── */
+.app-main,
+.app-content {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
-/* ── 2. Large Laptop (1440px – 1919px) ───────────────────── */
-@media (min-width: 1440px) and (max-width: 1919px) {
-    .app-content {
-        max-width: 1400px;
+.data-table-wrapper,
+.card,
+.glass-card {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.data-table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+}
+
+/* Custom Scrollbar for Smooth Table Scrolling */
+.data-table-responsive::-webkit-scrollbar {
+    height: 6px;
+}
+.data-table-responsive::-webkit-scrollbar-track {
+    background: rgba(241, 245, 249, 0.6);
+    border-radius: 4px;
+}
+.data-table-responsive::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 4px;
+}
+.data-table-responsive::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.8);
+}
+
+.data-table {
+    width: 100%;
+    min-width: 600px;
+}
+
+.data-table td:last-child,
+.data-table th:last-child {
+    white-space: nowrap;
+}
+
+/* ── 1. Ultra-Wide & Large Desktop (≥1280px) ──────────────── */
+@media (min-width: 1280px) {
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        width: 100%;
     }
 
     .stats-grid {
+        display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 24px;
+        gap: 20px;
     }
 
-    .dashboard-grid {
-        grid-template-columns: 1.8fr 1fr;
-        gap: 24px;
+    .chart-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
     }
 
     .survey-grid {
+        display: grid;
         grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
         gap: 24px;
     }
 }
 
-/* ── 3. Standard Laptop / Desktop (1024px – 1439px) ─────── */
-@media (min-width: 1024px) and (max-width: 1439px) {
-    .app-content {
-        max-width: 100%;
-    }
-
+/* ── 2. Standard Laptops & Tablets Landscape (992px – 1279px) */
+@media (min-width: 992px) and (max-width: 1279px) {
     .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: 1.6fr 1fr;
-        gap: 20px;
-    }
-
-    .survey-grid {
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 20px;
-    }
-}
-
-/* ── 4. Tablet Landscape & Small Laptop (992px – 1023px) ──── */
-@media (min-width: 992px) and (max-width: 1023px) {
-    .stats-grid {
+        display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
     }
 
+    /* Stack dashboard columns so left tables never overlap right sidebar cards */
     .dashboard-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        width: 100%;
     }
 
     .chart-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
     }
 
     .survey-grid {
+        display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         gap: 20px;
     }
 }
 
-/* ── 5. Mobile & Tablet Off-Canvas Sidebar (<992px) ─────── */
+/* ── 3. Mobile & Tablet Off-Canvas Sidebar (<992px) ───────── */
 @media (max-width: 991px) {
     /* Shell Layout Adjustments */
     .app-layout {
@@ -103,6 +121,7 @@
     .app-main {
         margin-left: 0 !important;
         width: 100% !important;
+        padding-right: 0 !important;
     }
 
     /* Fixed Dark Sidebar becomes Off-Canvas Slide-In Drawer */
@@ -157,27 +176,32 @@
 
     /* Layout Grids */
     .stats-grid {
+        display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
     }
 
     .dashboard-grid {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 20px;
+        width: 100%;
     }
 
     .chart-grid {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 20px;
     }
 
     .survey-grid {
+        display: grid;
         grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
         gap: 16px;
     }
 }
 
-/* ── 6. Large Mobile (576px – 767px) ─────────────────────── */
+/* ── 4. Large Mobile (576px – 767px) ─────────────────────── */
 @media (max-width: 767px) {
     .hero-card {
         padding: 24px 20px !important;
@@ -201,10 +225,11 @@
         width: 100%;
         display: flex;
         gap: 8px;
+        flex-wrap: wrap;
     }
 
     .content-actions .btn {
-        flex: 1;
+        flex: 1 1 auto;
         justify-content: center;
     }
 
@@ -232,15 +257,15 @@
         font-size: 0.72rem !important;
     }
 
-    /* Data Tables Horizontal Scrolling */
-    .data-table-responsive {
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+    .data-table-header {
+        padding: 14px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
     }
 
-    .data-table {
-        min-width: 580px;
+    .data-table-header .search-bar {
+        width: 100%;
     }
 
     /* Modals */
@@ -256,7 +281,7 @@
     }
 }
 
-/* ── 7. Small Mobile (320px – 575px) ─────────────────────── */
+/* ── 5. Small Mobile (320px – 575px) ─────────────────────── */
 @media (max-width: 575px) {
     .app-layout {
         padding: 8px;
