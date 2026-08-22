@@ -34,10 +34,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($username) || empty($password)) {
             $error = 'Please enter both username and password.';
         } else {
-            $pdo = db();
-            $authenticated = false;
-            $userData = null;
-            $role = null;
+            try {
+                $pdo = db();
+                $authenticated = false;
+                $userData = null;
+                $role = null;
             
             // 1. Try student login (by student_number)
             $stmt = $pdo->prepare("SELECT student_id, student_number, full_name, email, password_hash, must_change_password, failed_login_attempts, lockout_until, status FROM students WHERE student_number = ? LIMIT 1");
@@ -160,6 +161,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     redirect(BASE_URL . '/admin/dashboard');
                 }
+            }
+            } catch (PDOException $e) {
+                error_log('Login database error: ' . $e->getMessage());
+                $error = 'Login is temporarily unavailable. Please contact the administrator.';
             }
         }
     }
