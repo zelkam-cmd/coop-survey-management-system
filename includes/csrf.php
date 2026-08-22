@@ -43,13 +43,16 @@ function validateCSRFToken() {
 }
 
 /**
- * Validate CSRF and die with error if invalid
+ * Validate CSRF and redirect with error if invalid
  */
 function requireCSRF() {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!validateCSRFToken()) {
-            http_response_code(403);
-            die('Invalid security token. Please refresh the page and try again.');
+            $_SESSION['toast_title'] = 'Session Expired';
+            $_SESSION['toast_message'] = 'Your security token was invalid or expired. Please try again.';
+            $_SESSION['toast_type'] = 'error';
+            header('Location: ' . $_SERVER['REQUEST_URI']);
+            exit;
         }
     }
 }

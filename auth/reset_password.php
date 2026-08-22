@@ -136,14 +136,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?php if ($step === 2): ?>
                         <div class="form-group">
                             <label for="new_password" class="form-label">New Password <span class="required">*</span></label>
-                            <input type="password" id="new_password" name="new_password" class="form-input" 
-                                   placeholder="Enter new password (min. 8 chars)" required autofocus>
+                            <div style="position: relative;">
+                                <input type="password" id="new_password" name="new_password" class="form-input" 
+                                       placeholder="Enter new password (min. 8 chars)" required autofocus style="padding-right: 44px;">
+                                <button type="button" class="btn-icon" 
+                                        style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); display: flex; align-items: center; justify-content: center; height: 36px; width: 36px; border-radius: 6px;"
+                                        onclick="togglePasswordVisibility('new_password', this)"
+                                        aria-label="Toggle password visibility">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="form-group">
                             <label for="confirm_password" class="form-label">Confirm New Password <span class="required">*</span></label>
-                            <input type="password" id="confirm_password" name="confirm_password" class="form-input" 
-                                   placeholder="Re-enter new password" required>
+                            <div style="position: relative;">
+                                <input type="password" id="confirm_password" name="confirm_password" class="form-input" 
+                                       placeholder="Re-enter new password" required style="padding-right: 44px;">
+                                <button type="button" class="btn-icon" 
+                                        style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); display: flex; align-items: center; justify-content: center; height: 36px; width: 36px; border-radius: 6px;"
+                                        onclick="togglePasswordVisibility('confirm_password', this)"
+                                        aria-label="Toggle password visibility">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                         <?php endif; ?>
 

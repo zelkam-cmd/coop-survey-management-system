@@ -55,6 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $address       = trim($_POST['address'] ?? '');
     $email         = trim($_POST['email'] ?? '');
     $contactNumber = trim($_POST['contact_number'] ?? '');
+    $contactInfo   = trim($_POST['contact_info'] ?? '');
     $department    = trim($_POST['department'] ?? '');
     $yearLevel     = trim($_POST['year_level'] ?? '');
     
@@ -140,6 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     address = ?,
                     email = ?,
                     contact_number = ?,
+                    contact_info = ?,
                     department = ?,
                     year_level = ?,
                     occupation = ?,
@@ -167,6 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $address,
                 $email,
                 $contactNumber,
+                $contactInfo,
                 $department,
                 $yearLevel,
                 $occupation,
@@ -590,10 +593,17 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div class="two-col-grid">
                     <div class="form-group" style="margin-bottom: 0;">
-                        <label for="contact_number" class="form-label">Contact / Mobile Number <span class="required">*</span></label>
+                        <label for="contact_number" class="form-label">Mobile Number <span class="required">*</span></label>
                         <input type="text" id="contact_number" name="contact_number" class="form-input" value="<?= e($student['contact_number']) ?>" required placeholder="e.g. 09171234567">
                     </div>
 
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="contact_info" class="form-label">Additional Contact Info</label>
+                        <input type="text" id="contact_info" name="contact_info" class="form-input" value="<?= e($student['contact_info'] ?? '') ?>" placeholder="e.g. Alternate phone, Facebook URL">
+                    </div>
+                </div>
+
+                <div class="two-col-grid" style="margin-top: 20px;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label for="email" class="form-label">Email Address <span class="required">*</span></label>
                         <input type="email" id="email" name="email" class="form-input" value="<?= e($student['email']) ?>" required placeholder="e.g. student@bulsu.edu.ph">

@@ -69,10 +69,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($attempts >= 5) {
                         $lockoutUntil = date('Y-m-d H:i:s', strtotime('+15 minutes'));
                         $pdo->prepare("UPDATE students SET failed_login_attempts = ?, lockout_until = ? WHERE student_id = ?")->execute([$attempts, $lockoutUntil, $student['student_id']]);
-                        $error = 'You have exceeded the maximum number of login attempts. Your account has been locked for 15 minutes.';
+                        $error = 'You have exceeded the maximum number of login attempts. Your account has been temporarily locked for 15 minutes.';
                     } else {
                         $pdo->prepare("UPDATE students SET failed_login_attempts = ? WHERE student_id = ?")->execute([$attempts, $student['student_id']]);
-                        $error = "Invalid username or password. You have " . (5 - $attempts) . " attempts remaining.";
+                        $error = "Invalid credentials. Please try again. Note: 5 failed attempts will result in a temporary account lockout. (" . (5 - $attempts) . " attempts remaining)";
                     }
                 }
             }
@@ -108,10 +108,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         if ($attempts >= 3) {
                             $lockoutUntil = date('Y-m-d H:i:s', strtotime('+15 minutes'));
                             $pdo->prepare("UPDATE administrators SET failed_login_attempts = ?, lockout_until = ? WHERE admin_id = ?")->execute([$attempts, $lockoutUntil, $admin['admin_id']]);
-                            $error = 'You have exceeded the maximum number of login attempts. Your account has been locked for 15 minutes.';
+                            $error = 'You have exceeded the maximum number of login attempts. Your account has been temporarily locked for 15 minutes.';
                         } else {
                             $pdo->prepare("UPDATE administrators SET failed_login_attempts = ? WHERE admin_id = ?")->execute([$attempts, $admin['admin_id']]);
-                            $error = "Invalid username or password. You have " . (3 - $attempts) . " attempts remaining.";
+                            $error = "Invalid credentials. Please try again. Note: 3 failed attempts will result in a temporary account lockout. (" . (3 - $attempts) . " attempts remaining)";
                         }
                     }
                 } else {
@@ -239,7 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                        placeholder="Enter your password" required autocomplete="current-password"
                                        style="padding-right: 44px;">
                                 <button type="button" class="btn-icon" 
-                                        style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); display: flex; align-items: center; justify-content: center; height: 100%;"
+                                        style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: var(--color-text-tertiary); display: flex; align-items: center; justify-content: center; height: 36px; width: 36px; border-radius: 6px;"
                                         onclick="togglePasswordVisibility('password', this)"
                                         aria-label="Toggle password visibility">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -247,7 +247,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     </svg>
                                 </button>
                             </div>
-                            <div style="margin-top: var(--space-2); text-align: right;">
+                            <div style="margin-top: 8px; text-align: left;">
                                 <a href="<?= BASE_URL ?>/reset-password" class="text-sm font-medium text-primary" style="font-size: var(--font-size-xs);">Forgot password?</a>
                             </div>
                         </div>

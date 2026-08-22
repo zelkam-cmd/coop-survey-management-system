@@ -94,14 +94,26 @@ require_once __DIR__ . '/../../includes/header.php';
                     <div class="form-group">
                         <label for="target_department" class="form-label">Target Audience</label>
                         <select id="target_department" name="target_department" class="form-select">
-                            <option value="">All Students</option>
-                            <option value="College of Science" <?= (isset($targetDepartment) && $targetDepartment === 'College of Science') ? 'selected' : '' ?>>College of Science</option>
-                            <option value="College of Engineering" <?= (isset($targetDepartment) && $targetDepartment === 'College of Engineering') ? 'selected' : '' ?>>College of Engineering</option>
-                            <option value="College of Arts and Letters" <?= (isset($targetDepartment) && $targetDepartment === 'College of Arts and Letters') ? 'selected' : '' ?>>College of Arts and Letters</option>
-                            <option value="College of Business Administration" <?= (isset($targetDepartment) && $targetDepartment === 'College of Business Administration') ? 'selected' : '' ?>>College of Business Administration</option>
-                            <option value="College of Education" <?= (isset($targetDepartment) && $targetDepartment === 'College of Education') ? 'selected' : '' ?>>College of Education</option>
-                            <option value="College of Information and Communications Technology" <?= (isset($targetDepartment) && $targetDepartment === 'College of Information and Communications Technology') ? 'selected' : '' ?>>College of Information and Communications Technology</option>
-                            <option value="College of Nursing" <?= (isset($targetDepartment) && $targetDepartment === 'College of Nursing') ? 'selected' : '' ?>>College of Nursing</option>
+                            <option value="">All Students & Members</option>
+                            <optgroup label="Members">
+                                <option value="Cooperative Member" <?= (isset($targetDepartment) && $targetDepartment === 'Cooperative Member') ? 'selected' : '' ?>>Cooperative Member</option>
+                                <option value="Faculty / Staff" <?= (isset($targetDepartment) && $targetDepartment === 'Faculty / Staff') ? 'selected' : '' ?>>Faculty / Staff</option>
+                            </optgroup>
+                            <optgroup label="Students by College">
+                                <option value="College of Architecture and Fine Arts (CAFA)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Architecture and Fine Arts (CAFA)') ? 'selected' : '' ?>>College of Architecture and Fine Arts (CAFA)</option>
+                                <option value="College of Arts and Letters (CAL)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Arts and Letters (CAL)') ? 'selected' : '' ?>>College of Arts and Letters (CAL)</option>
+                                <option value="College of Business Education and Accountancy (CBEA)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Business Education and Accountancy (CBEA)') ? 'selected' : '' ?>>College of Business Education and Accountancy (CBEA)</option>
+                                <option value="College of Criminal Justice Education (CCJE)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Criminal Justice Education (CCJE)') ? 'selected' : '' ?>>College of Criminal Justice Education (CCJE)</option>
+                                <option value="College of Hospitality and Tourism Management (CHTM)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Hospitality and Tourism Management (CHTM)') ? 'selected' : '' ?>>College of Hospitality and Tourism Management (CHTM)</option>
+                                <option value="College of Information and Communications Technology (CICT)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Information and Communications Technology (CICT)') ? 'selected' : '' ?>>College of Information and Communications Technology (CICT)</option>
+                                <option value="College of Industrial Technology (CIT)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Industrial Technology (CIT)') ? 'selected' : '' ?>>College of Industrial Technology (CIT)</option>
+                                <option value="College of Law (CLaw)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Law (CLaw)') ? 'selected' : '' ?>>College of Law (CLaw)</option>
+                                <option value="College of Nursing (CN)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Nursing (CN)') ? 'selected' : '' ?>>College of Nursing (CN)</option>
+                                <option value="College of Engineering (COE)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Engineering (COE)') ? 'selected' : '' ?>>College of Engineering (COE)</option>
+                                <option value="College of Education (COED)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Education (COED)') ? 'selected' : '' ?>>College of Education (COED)</option>
+                                <option value="College of Science (CS)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Science (CS)') ? 'selected' : '' ?>>College of Science (CS)</option>
+                                <option value="College of Sports, Exercise and Recreation (CSER)" <?= (isset($targetDepartment) && $targetDepartment === 'College of Sports, Exercise and Recreation (CSER)') ? 'selected' : '' ?>>College of Sports, Exercise and Recreation (CSER)</option>
+                            </optgroup>
                         </select>
                     </div>
                 </div>

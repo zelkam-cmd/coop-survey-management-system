@@ -16,29 +16,29 @@ fputs($output, "\xEF\xBB\xBF");
 
 // Headers
 fputcsv($output, [
-    'Student Number', 
-    'Full Name', 
-    'Civil Status', 
-    'Birthdate', 
-    'Age', 
-    'Occupation',
-    'Department',
-    'Year Level',
-    'Status'
+  'Student Number', 
+  'Full Name', 
+  'Civil Status', 
+  'Birthdate', 
+  'Age', 
+  'Occupation',
+  'Department',
+  'Year Level',
+  'Status'
 ]);
 
 foreach ($students as $row) {
-    fputcsv($output, [
-        $row['student_number'],
-        $row['full_name'],
-        $row['civil_status'],
-        $row['birthdate'],
-        $row['age'],
-        $row['occupation'],
-        $row['department'],
-        $row['year_level'],
-        $row['status']
-    ]);
+  fputcsv($output, [
+    $row['student_number'],
+    $row['full_name'],
+    $row['civil_status'],
+    $row['birthdate'],
+    $row['age'],
+    $row['occupation'],
+    $row['department'],
+    $row['year_level'],
+    $row['status']
+  ]);
 }
 
 fclose($output);
