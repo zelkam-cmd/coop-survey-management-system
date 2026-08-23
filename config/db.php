@@ -15,9 +15,9 @@ if ($isLocal) {
     define('DB_PASS', '');
 } else {
     define('DB_HOST', 'sql208.infinityfree.com');
-    define('DB_NAME', 'if0_42571184_campusvoice');
-    define('DB_USER', 'if0_42571184');
-    define('DB_PASS', 'YOUR_INFINITYFREE_MYSQL_PASSWORD'); // Replace with your InfinityFree MySQL Password
+    define('DB_NAME', 'if0_42571206_campusvoice2');
+    define('DB_USER', 'if0_42571206');
+    define('DB_PASS', 'bj9SoF0zZ98LpyY');
 }
 define('DB_CHARSET', 'utf8mb4');
 
