@@ -14,10 +14,10 @@ if ($isLocal) {
     define('DB_USER', 'root');
     define('DB_PASS', '');
 } else {
-    define('DB_HOST', 'sql208.infinityfree.com');
-    define('DB_NAME', 'if0_42571206_campusvoice2');
-    define('DB_USER', 'if0_42571206');
-    define('DB_PASS', 'bj9SoF0zZ98LpyY');
+    define('DB_HOST', 'sql201.infinityfree.com');
+    define('DB_NAME', 'if0_42727048_campusvoice2');
+    define('DB_USER', 'if0_42727048');
+    define('DB_PASS', '5NegqMUeiTYwCy');
 }
 define('DB_CHARSET', 'utf8mb4');
 
