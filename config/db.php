@@ -41,6 +41,9 @@ function getDBConnection() {
         
         try {
             $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+            // Set timezone to Asia/Manila for both MySQL and PHP
+            date_default_timezone_set('Asia/Manila');
+            $pdo->exec("SET time_zone = '+08:00'");
         } catch (PDOException $e) {
             // Log error but don't expose details to users
             error_log("Database Connection Error: " . $e->getMessage());
