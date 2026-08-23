@@ -691,6 +691,11 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <script>
+  // Move modal to body to escape CSS transform/filter containing blocks that break fixed positioning
+  document.addEventListener('DOMContentLoaded', function() {
+    document.body.appendChild(document.getElementById('announcement-modal'));
+  });
+
   function openAnnouncementModal() {
     document.getElementById('announcement-modal-title').textContent = 'Create Announcement';
     document.getElementById('announcement-action').value = 'create';
