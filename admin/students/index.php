@@ -50,7 +50,7 @@ switch ($sortBy) {
     $query .= " ORDER BY COALESCE(s.updated_at, s.created_at) DESC";
     break;
   case 'name':
-    $query .= " ORDER BY s.last_name ASC, s.first_name ASC";
+    $query .= " ORDER BY s.full_name ASC";
     break;
   case 'id':
     $query .= " ORDER BY s.student_number ASC";
